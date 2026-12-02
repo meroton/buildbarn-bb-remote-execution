@@ -61,6 +61,17 @@ message ApplicationConfiguration {
   // Common configuration options that apply to all Buildbarn binaries.
   buildbarn.configuration.global.Configuration global = 8;
 
+  // Optional: Capabilities to be reported instead of the correct ones.
+  //
+  // This can be used to fool older Bazel versions into believing the server
+  // supports capabilities Bazel erroneously believes it requires.
+  //
+  // To extract a baseline of capabilities from an existing server, use e.g.
+  // 'grpcurl host:port
+  // build.bazel.remote.execution.v2.Capabilities.GetCapabilities'.
+  build.bazel.remote.execution.v2.ServerCapabilities deceptive_capabilities =
+      25;
+
   // Was 'aws_asg_lifecycle_hooks' and 'aws_session'. This functionality
   // has now moved into bb_asg_lifecycle_hook, which is part of the
   // bb-autoscaler project.

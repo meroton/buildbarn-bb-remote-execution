@@ -201,13 +201,20 @@ func main() {
 			}
 		}
 
+		var capabilitiesProvider capabilities.Provider
+		if configuration.DeceptiveCapabilities != nil {
+			capabilitiesProvider = capabilities.NewStaticProvider(configuration.DeceptiveCapabilities)
+		} else {
+			capabilitiesProvider = buildQueue
+		}
+
 		// Spawn gRPC servers for client and worker traffic.
 		if err := bb_grpc.NewServersFromConfigurationAndServe(
 			configuration.ClientGrpcServers,
 			func(s grpc.ServiceRegistrar) {
 				remoteexecution.RegisterCapabilitiesServer(
 					s,
-					capabilities.NewServer(buildQueue),
+					capabilities.NewServer(capabilitiesProvider),
 				)
 				remoteexecution.RegisterExecutionServer(s, buildQueue)
 			},
